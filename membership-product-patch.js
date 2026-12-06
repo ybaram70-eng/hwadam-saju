@@ -1,6 +1,6 @@
 (() => {
   const d = document;
-  const year = new Date().getFullYear();
+  const year = Math.max(2027, new Date().getFullYear());
   const PRODUCTS = [
     {id:'annual-membership',name:'1년 회원권',price:55000,cat:'fortune',badges:['MEMBER','1년'],title:'1년 동안\n모든 유료 기능 이용',desc:'로그인한 회원 본인 기준으로 구매일로부터 1년 동안 화담 유료 기능을 이용합니다.'},
     {id:'annual-fortune',name:`${year}년 신년운세`,price:9900,cat:'fortune',badges:['NEW','연도별'],title:`${year}년\n나의 신년운세`,desc:'1년 총운과 12개월 월별 흐름을 자세히 살펴봅니다.'},
@@ -11,7 +11,7 @@
   const money=n=>Number(n).toLocaleString('ko-KR')+'원';
 
   function select(p){
-    const value={id:p.id,name:p.name,price:p.price,at:new Date().toISOString()};
+    const value={id:p.id,name:p.name,price:p.price,year:p.id==='annual-fortune'?year:undefined,at:new Date().toISOString()};
     try{localStorage.setItem('hwadam_selected_product',JSON.stringify(value));localStorage.removeItem('hwadam_formal_report_payment')}catch{}
     d.dispatchEvent(new CustomEvent('hwadam:product-selected',{detail:value}));
     try{parent.document.querySelector('.navItem[data-target="ai"]')?.click()}catch{}

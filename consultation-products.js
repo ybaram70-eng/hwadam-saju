@@ -3,7 +3,7 @@
   window.__hwadamConsultationProductsBooted = true;
   const d = document;
   const $ = (id) => d.getElementById(id);
-  const THIS_YEAR = new Date().getFullYear();
+  const THIS_YEAR = Math.max(2027, new Date().getFullYear());
   const ANNUAL_YEARS=[THIS_YEAR,THIS_YEAR+1,THIS_YEAR+2];
   const SALE_END=Date.parse('2026-12-31T23:59:59+09:00');
   const SALE_ACTIVE=Date.now()<=SALE_END;
@@ -40,7 +40,7 @@
       if(++tries>90)clearAiWatch();
     },500);
   }
-  function annualYear(){try{return Number(localStorage.getItem('hwadam_annual_year'))||THIS_YEAR}catch{return THIS_YEAR}}
+  function annualYear(){try{return (ANNUAL_YEARS.includes(Number(localStorage.getItem('hwadam_annual_year')))?Number(localStorage.getItem('hwadam_annual_year')):THIS_YEAR)}catch{return THIS_YEAR}}
   function annualVariant(p,year=annualYear()){if(p.id!=='annual-fortune')return p;const y=ANNUAL_YEARS.includes(Number(year))?Number(year):THIS_YEAR;return {...p,name:`${y}년 신년운세`,q:`${y}년 한 해의 전체 흐름과 1월부터 12월까지의 월별 운세를 재물, 직업과 사업, 관계, 건강 중심으로 자세히 설명해 주세요.`}}
   function renderAnnualYears(){
     const sec=$('hwadamProductCatalog');if(!sec)return;

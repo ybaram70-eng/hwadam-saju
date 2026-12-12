@@ -131,8 +131,8 @@
         const q=isMember?'1년 회원권':String(latest.question||$('aiQuestion')?.value||'').trim();
         const name=String(latest.chart?.name||$('name')?.value||'회원').trim()||'회원';
         const orderId='HWADAM-'+Date.now()+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
-        try{localStorage.setItem('hwadam_pending_payment',JSON.stringify({orderId,amount:cfg.amount,reportId:currentReportId,productId:cfg.productId,productName:cfg.productName,paymentMode:cfg.mode,question:q,name,at:new Date().toISOString()}))}catch{}
-        const successUrl=location.origin+'/payment-success.html?v=20261104-payfix2&reportId='+encodeURIComponent(currentReportId)+'&productId='+encodeURIComponent(cfg.productId)+'&productName='+encodeURIComponent(cfg.productName)+'&orderRef='+encodeURIComponent(orderId);
+        try{if(!isMember)sessionStorage.setItem('hwadam_checkout_snapshot',JSON.stringify({orderId,report:latest,at:Date.now()}));localStorage.setItem('hwadam_pending_payment',JSON.stringify({orderId,amount:cfg.amount,reportId:currentReportId,productId:cfg.productId,productName:cfg.productName,paymentMode:cfg.mode,question:q,name,at:new Date().toISOString()}))}catch{state.textContent="저장 공간이 부족해 결제를 시작할 수 없습니다.";return}
+        const successUrl=location.origin+'/payment-success.html?v=archive1&reportId='+encodeURIComponent(currentReportId)+'&productId='+encodeURIComponent(cfg.productId)+'&productName='+encodeURIComponent(cfg.productName)+'&orderRef='+encodeURIComponent(orderId);
         const failUrl=location.origin+'/payment-fail.html?v=20261104-payfix2&reportId='+encodeURIComponent(currentReportId)+'&productId='+encodeURIComponent(cfg.productId);
         if(btn.dataset.paymentPending==='1')return;
         btn.dataset.paymentPending='1';

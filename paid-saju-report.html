@@ -52,7 +52,7 @@ function addAnnualFlyer(last,check){
  const warn=el('div','','af-warn');warn.append(el('h3','조심해야 할 사항'));
  const warnings=lines.filter(x=>/주의|신중|피하|조심|과로|갈등/.test(x)&&x.length>15).slice(0,3);
  for(const w of warnings.length?warnings:['중요한 계약과 재정 결정은 실제 조건을 확인하세요.','건강 문제는 의료 전문가와 상담하세요.'])warn.append(el('p',clip(w,85)));
- root.append(warn,el('h3','화담 종합 조언'),el('p',clip(closing.filter(x=>x.length>20).slice(0,2).join(' ')||'상세 리포트의 종합 조언을 확인해 주세요.',120)),el('p','전통 명리학 참고용 · 대운은 제공된 대운표의 연령 기준 · 미래 성과를 보장하지 않습니다.'));
+ const future=el('div');future.append(el('h3','향후 5년 운세 흐름'));for(const [year,pillar] of [[2027,'丁未 정미'],[2028,'戊申 무신'],[2029,'己酉 기유'],[2030,'庚戌 경술'],[2031,'辛亥 신해']]){const match=lines.find(x=>new RegExp('^'+year+'년\\s*[:：]').test(x));future.append(el('p',year+'년 '+pillar+' · '+(match?clip(match.replace(/^\d{4}년\s*[:：]\s*/,''),55):'개별 해석 미제공')))}root.append(future);root.append(warn,el('h3','화담 종합 조언'),el('p',clip(closing.filter(x=>x.length>20).slice(0,2).join(' ')||'상세 리포트의 종합 조언을 확인해 주세요.',120)),el('p','전통 명리학 참고용 · 대운은 제공된 대운표의 연령 기준 · 미래 성과를 보장하지 않습니다.'));
  document.getElementById('meta').after(root);
  const btn=el('button','신년운세 한 장 PDF / 인쇄');btn.type='button';document.getElementById('actions').prepend(btn);
  btn.onclick=()=>{document.body.classList.add('af-print');const style=el('style','@page{size:A4 portrait;margin:8mm}');document.head.append(style);const cleanup=()=>{document.body.classList.remove('af-print');style.remove()};window.addEventListener('afterprint',cleanup,{once:true});try{window.print()}finally{cleanup()}};

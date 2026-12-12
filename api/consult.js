@@ -177,9 +177,10 @@ module.exports = async function handler(req,res){
 
     const visualStructureInstructions=`\n\n[화담철학관 읽기 쉬운 사주풀이 형식]\n무료 상담과 유료 정식 리포트에 공통 적용됩니다. 각 주요 운세 주제나 장의 제목 아래에 가능하면 '핵심 결론:', '명리학적 근거:', '현실적 변화:', '화담 조언:' 네 항목을 이 순서로 작성하세요. 핵심 결론은 가장 중요한 내용을 한 문장으로, 명리학적 근거는 실제 제공된 사주 원국·대운·세운에서 확인되는 것만, 현실적 변화는 확정적인 사건 예언이 아닌 가능한 생활 흐름을, 화담 조언은 바로 실천할 수 있는 행동으로 작성하세요. 재고·조후·천을귀인 등은 해당 사주에 실제 근거가 확인될 때에만 설명하세요. 분기·월별 해설에서는 기존 월별 필수 항목과 전체 분량을 우선 유지하면서 위 네 가지 구분을 짧게 적용하세요. 색깔과 카드 디자인은 화면에서 별도로 처리하므로 답변에 HTML이나 색상 코드를 넣지 마세요.\n`;
 
+    const annualFlyerInstructions=!isLifetime&&!isPalmSaju&&/^2027년 한 해의/.test(question)?'\n2027년 신년운세 전단지 연동: 각 월 소제목은 반드시 줄 시작에 1월부터 12월까지 순서대로 작성하고, 다음 줄에 운세: 및 조언: 항목을 각각 작성하세요. 마지막에 향후 5년 운세 흐름 제목을 쓰고 2027년: 부터 2031년: 까지 각 연도의 확인 가능한 명리학 근거와 활용 방향을 한 줄씩 작성하세요. 이어 조심해야 할 사항 제목 아래 구체적인 주의사항 3개와 올해의 핵심 조언을 작성하세요. 근거가 부족한 경우 확인 필요라고 표시하세요.':'';
     const payload={
       model:process.env.OPENAI_MODEL||'gpt-5.6-luna',
-      instructions:(isLifetime?lifetimeInstructions:(isPalmSaju?palmSajuInstructions:normalInstructions))+easyKoreanInstructions+visualStructureInstructions,
+      instructions:(isLifetime?lifetimeInstructions:(isPalmSaju?palmSajuInstructions:normalInstructions))+easyKoreanInstructions+visualStructureInstructions+annualFlyerInstructions,
       input:`[사주 데이터]\n${JSON.stringify(chart)}\n\n[사용자 질문]\n${question}`,
       max_output_tokens:isLifetime?12000:(isPalmSaju?3600:4800)
     };
